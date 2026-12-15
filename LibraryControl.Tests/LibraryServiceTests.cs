@@ -24,7 +24,7 @@ public class LibraryServiceTests
     [SetUp]
     public void Setup()
     {
-        _libraryService = new LibraryService(new FakeRateService());
+        _rateServiceMock = new Mock<IDailyRateService>();
     }
 
     [TestCase(4, true)]
@@ -35,20 +35,18 @@ public class LibraryServiceTests
         int currentLoans, bool expectedResult)
     {
         
-        bool result = _libraryService.CanBorrow(currentLoans);
+        bool result = library.CanBorrow(currentLoans);
 
         Assert.That(result, Is.EqualTo(expectedResult));
     }
 
-
     [TestCase(-1)]
-   
     public void CanBorrow_ShouldThrowException_WhenCurrentLoansIsNegative(
         int currentLoans)
     {
         
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => _libraryService.CanBorrow(currentLoans));
+            () => library.CanBorrow(currentLoans));
     }
     // Добавете тестовете от заданията:
     // 1. [TestCase] при 4, 5 и 6 заети книги.
@@ -56,12 +54,4 @@ public class LibraryServiceTests
     // 3. Setup / Returns: дневна ставка 0.50m за "STUDENT".
     // 4. Verify / Times.Once за валидно закъснение.
     // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
-}
-
-public class FakeRateService : IDailyRateService
-{
-    public decimal GetDailyRate(string readerType)
-    {
-        return 1m;
-    }
 }
